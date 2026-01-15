@@ -1,0 +1,27 @@
+name = "supertool-trae"
+main = "workers/api/index.js"
+compatibility_date = "2024-01-12"
+
+kv_namespaces = [
+  {
+    binding = "TOOLS_CONFIG",
+    id = "",
+    preview_id = ""
+  }
+]
+
+d1_databases = [
+  {
+    binding = "TOOLS_DB",
+    database_name = "tools-db",
+    database_id = ""
+  }
+]
+
+r2_buckets = [
+  {
+    binding = "TOOLS_BUCKET",
+    bucket_name = "tools-bucket",
+    preview_bucket_name = "tools-bucket"
+  }
+]
