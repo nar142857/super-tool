@@ -3,6 +3,7 @@ import Calculator from './tools/calculator/Calculator'
 import PasswordGenerator from './tools/generator/PasswordGenerator'
 import UnitConverter from './tools/converter/UnitConverter'
 import CaseConverter from './tools/text/CaseConverter'
+import TextDeduplicator from './tools/text/TextDeduplicator'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -52,6 +53,13 @@ function App() {
         description: '转换英文字母大小写，支持多种格式',
         category: 'text',
         icon: 'Aa'
+      },
+      {
+        id: 'text-deduplicator',
+        name: '文本去重分隔工具',
+        description: '文本去重并按指定分隔符重新排列',
+        category: 'text',
+        icon: '🔍'
       },
       {
         id: 'text-formatter',
@@ -127,6 +135,8 @@ function App() {
         return <PasswordGenerator />
       case 'case-converter':
         return <CaseConverter />
+      case 'text-deduplicator':
+        return <TextDeduplicator />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
