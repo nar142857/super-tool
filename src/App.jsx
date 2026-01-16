@@ -4,6 +4,7 @@ import PasswordGenerator from './tools/generator/PasswordGenerator'
 import UnitConverter from './tools/converter/UnitConverter'
 import CaseConverter from './tools/text/CaseConverter'
 import TextDeduplicator from './tools/text/TextDeduplicator'
+import FontChanger from './tools/text/FontChanger'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -60,6 +61,13 @@ function App() {
         description: '文本去重并按指定分隔符重新排列',
         category: 'text',
         icon: '🔍'
+      },
+      {
+        id: 'font-changer',
+        name: '花体英文转换器',
+        description: '将普通英文转换为各种花体字体',
+        category: 'text',
+        icon: '𝓕𝓸𝓷𝓽'
       },
       {
         id: 'text-formatter',
@@ -137,6 +145,8 @@ function App() {
         return <CaseConverter />
       case 'text-deduplicator':
         return <TextDeduplicator />
+      case 'font-changer':
+        return <FontChanger />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
