@@ -6,6 +6,7 @@ import CaseConverter from './tools/text/CaseConverter'
 import TextDeduplicator from './tools/text/TextDeduplicator'
 import FontChanger from './tools/text/FontChanger'
 import WordCounter from './tools/text/WordCounter'
+import RMBConverter from './tools/finance/RMBConverter'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -78,6 +79,13 @@ function App() {
         icon: '📊'
       },
       {
+        id: 'rmb-converter',
+        name: '在线人民币大写转换器',
+        description: '把数字金额转换成中文大写',
+        category: 'finance',
+        icon: '💰'
+      },
+      {
         id: 'text-formatter',
         name: '文本格式化',
         description: '格式化文本内容',
@@ -125,7 +133,8 @@ function App() {
     converter: '转换工具',
     generator: '生成器',
     text: '文本工具',
-    design: '设计工具'
+    design: '设计工具',
+    finance: '财务工具'
   }
 
   // 处理工具点击
@@ -157,6 +166,8 @@ function App() {
         return <FontChanger />
       case 'word-counter':
         return <WordCounter />
+      case 'rmb-converter':
+        return <RMBConverter />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
@@ -253,6 +264,14 @@ function App() {
                     className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${selectedCategory === 'design' ? 'bg-green-500 text-white' : 'hover:bg-gray-700'}`}
                   >
                     设计工具
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setSelectedCategory('finance')}
+                    className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${selectedCategory === 'finance' ? 'bg-green-500 text-white' : 'hover:bg-gray-700'}`}
+                  >
+                    财务工具
                   </button>
                 </li>
               </ul>
