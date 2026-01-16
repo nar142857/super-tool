@@ -9,6 +9,7 @@ import WordCounter from './tools/text/WordCounter'
 import RMBConverter from './tools/finance/RMBConverter'
 import EnglishCurrencyConverter from './tools/finance/EnglishCurrencyConverter'
 import HolidaySchedule from './tools/date/HolidaySchedule'
+import WorkingDayCalculator from './tools/date/WorkingDayCalculator'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -121,6 +122,13 @@ function App() {
         description: '查询2026年全年公休放假安排',
         category: 'date',
         icon: '📅'
+      },
+      {
+        id: 'working-day-calculator',
+        name: '工作日计算器',
+        description: '计算日期段的工作天数或根据工作天数计算结束日期',
+        category: 'date',
+        icon: '📅'
       }
     ]
     setTools(mockTools)
@@ -189,6 +197,8 @@ function App() {
         return <EnglishCurrencyConverter />
       case 'holiday-schedule':
         return <HolidaySchedule />
+      case 'working-day-calculator':
+        return <WorkingDayCalculator />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
