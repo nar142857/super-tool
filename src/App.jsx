@@ -8,6 +8,7 @@ import FontChanger from './tools/text/FontChanger'
 import WordCounter from './tools/text/WordCounter'
 import RMBConverter from './tools/finance/RMBConverter'
 import EnglishCurrencyConverter from './tools/finance/EnglishCurrencyConverter'
+import HolidaySchedule from './tools/date/HolidaySchedule'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -113,6 +114,13 @@ function App() {
         description: '选择和转换颜色',
         category: 'design',
         icon: '🎨'
+      },
+      {
+        id: 'holiday-schedule',
+        name: '2026年放假安排查询',
+        description: '查询2026年全年公休放假安排',
+        category: 'date',
+        icon: '📅'
       }
     ]
     setTools(mockTools)
@@ -142,7 +150,8 @@ function App() {
     generator: '生成器',
     text: '文本工具',
     design: '设计工具',
-    finance: '财务工具'
+    finance: '财务工具',
+    date: '时间日期'
   }
 
   // 处理工具点击
@@ -178,6 +187,8 @@ function App() {
         return <RMBConverter />
       case 'english-currency-converter':
         return <EnglishCurrencyConverter />
+      case 'holiday-schedule':
+        return <HolidaySchedule />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
@@ -277,14 +288,22 @@ function App() {
                   </button>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setSelectedCategory('finance')}
-                    className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${selectedCategory === 'finance' ? 'bg-green-500 text-white' : 'hover:bg-gray-700'}`}
-                  >
-                    财务工具
-                  </button>
-                </li>
-              </ul>
+                <button
+                  onClick={() => setSelectedCategory('finance')}
+                  className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${selectedCategory === 'finance' ? 'bg-green-500 text-white' : 'hover:bg-gray-700'}`}
+                >
+                  财务工具
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setSelectedCategory('date')}
+                  className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${selectedCategory === 'date' ? 'bg-green-500 text-white' : 'hover:bg-gray-700'}`}
+                >
+                  时间日期
+                </button>
+              </li>
+            </ul>
             </div>
           </aside>
         )}
