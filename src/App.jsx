@@ -5,6 +5,7 @@ import UnitConverter from './tools/converter/UnitConverter'
 import CaseConverter from './tools/text/CaseConverter'
 import TextDeduplicator from './tools/text/TextDeduplicator'
 import FontChanger from './tools/text/FontChanger'
+import WordCounter from './tools/text/WordCounter'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -68,6 +69,13 @@ function App() {
         description: '将普通英文转换为各种花体字体',
         category: 'text',
         icon: '𝓕𝓸𝓷𝓽'
+      },
+      {
+        id: 'word-counter',
+        name: '在线字数统计工具',
+        description: '统计文章字数、字符数、汉字数等',
+        category: 'text',
+        icon: '📊'
       },
       {
         id: 'text-formatter',
@@ -147,6 +155,8 @@ function App() {
         return <TextDeduplicator />
       case 'font-changer':
         return <FontChanger />
+      case 'word-counter':
+        return <WordCounter />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
