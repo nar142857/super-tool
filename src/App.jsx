@@ -10,6 +10,7 @@ import RMBConverter from './tools/finance/RMBConverter'
 import EnglishCurrencyConverter from './tools/finance/EnglishCurrencyConverter'
 import HolidaySchedule from './tools/date/HolidaySchedule'
 import WorkingDayCalculator from './tools/date/WorkingDayCalculator'
+import Stopwatch from './tools/date/Stopwatch'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -129,6 +130,13 @@ function App() {
         description: '计算日期段的工作天数或根据工作天数计算结束日期',
         category: 'date',
         icon: '📅'
+      },
+      {
+        id: 'stopwatch',
+        name: '在线秒表计时器',
+        description: '精确的在线秒表，支持计次和键盘快捷键',
+        category: 'date',
+        icon: '⏱️'
       }
     ]
     setTools(mockTools)
@@ -199,6 +207,8 @@ function App() {
         return <HolidaySchedule />
       case 'working-day-calculator':
         return <WorkingDayCalculator />
+      case 'stopwatch':
+        return <Stopwatch />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
