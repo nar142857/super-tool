@@ -7,6 +7,7 @@ import TextDeduplicator from './tools/text/TextDeduplicator'
 import FontChanger from './tools/text/FontChanger'
 import WordCounter from './tools/text/WordCounter'
 import RMBConverter from './tools/finance/RMBConverter'
+import EnglishCurrencyConverter from './tools/finance/EnglishCurrencyConverter'
 
 function App() {
   const [currentDate, setCurrentDate] = useState('')
@@ -84,6 +85,13 @@ function App() {
         description: '把数字金额转换成中文大写',
         category: 'finance',
         icon: '💰'
+      },
+      {
+        id: 'english-currency-converter',
+        name: '英文金额大写转换器',
+        description: '美元大写英文数字大写',
+        category: 'finance',
+        icon: '💲'
       },
       {
         id: 'text-formatter',
@@ -168,6 +176,8 @@ function App() {
         return <WordCounter />
       case 'rmb-converter':
         return <RMBConverter />
+      case 'english-currency-converter':
+        return <EnglishCurrencyConverter />
       default:
         return <div className="text-center py-12">工具未找到</div>
     }
